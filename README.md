@@ -19,9 +19,13 @@ claude plugins add lei-fastspring/claude-skills
 After installing, use skills as slash commands in Claude Code:
 
 ```
-/fss-pr-label              # Auto-detect and apply labels to current PR
-/fss-pr-label 22038        # Label specific PR
-/fss-pr-label list         # Show current labels
-/fss-pr-label add <label>  # Manually add label(s)
-/fss-pr-label remove <label>  # Fuzzy remove label(s)
+/fss-pr-label                              # Auto-detect and apply labels to current PR
+/fss-pr-label 22038                        # Label specific PR
+/fss-pr-label list                         # Show current labels
+/fss-pr-label add domain:billing           # Manually add label(s)
+/fss-pr-label add domain:billing,risk:high # Add multiple labels
+/fss-pr-label remove sub                   # Fuzzy remove (matches domain:subscription)
+/fss-pr-label remove domain:*             # Remove all domain labels
+/fss-pr-label remove risk:                 # Remove all risk labels
+/fss-pr-label make risk:critical to risk:medium  # Swap labels
 ```
